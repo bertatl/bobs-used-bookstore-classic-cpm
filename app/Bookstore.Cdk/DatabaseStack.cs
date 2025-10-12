@@ -1,23 +1,21 @@
 using Amazon.CDK;
-using Amazon.CDK.AWS.EC2;
-using Amazon.CDK.AWS.RDS;
 using Amazon.CDK.AWS.SSM;
 using Bookstore.Common;
-using Constructs;
-using InstanceType = Amazon.CDK.AWS.EC2.InstanceType;
+using EC2 = Amazon.CDK.AWS.EC2;
+using RDS = Amazon.CDK.AWS.RDS;
 
 namespace Bookstore.Cdk;
 
 public class DatabaseStackProps : StackProps
 {
-    public Vpc Vpc { get; set; }
+    public EC2.Vpc Vpc { get; set; }
 }
 
 public class DatabaseStack : Stack
 {
     private const int DatabasePort = 1433;
 
-    public DatabaseInstance Database { get; set; }
+    public RDS.DatabaseInstance Database { get; set; }
 
     internal DatabaseStack(Construct scope, string id, DatabaseStackProps props) : base(scope, id, props)
     {
@@ -28,36 +26,33 @@ public class DatabaseStack : Stack
         CreateConnectionString();
     }
 
-    private SecurityGroup CreateSecurityGroup(DatabaseStackProps props)
+    private EC2.SecurityGroup CreateSecurityGroup(DatabaseStackProps props)
     {
-        return new SecurityGroup(this, "DatabaseSecurityGroup", new SecurityGroupProps
+        return new EC2.SecurityGroup(this, "DatabaseSecurityGroup", new EC2.SecurityGroupProps
         {
             Vpc = props.Vpc,
             Description = "Allow access to the SQL Server instance from the website",
         });
     }
 
-    private void CreateDatabase(DatabaseStackProps props, SecurityGroup securityGroup)
+    private void CreateDatabase(DatabaseStackProps props, EC2.SecurityGroup securityGroup)
     {
-        Database = new DatabaseInstance(this, "Database", new DatabaseInstanceProps
+        Database = new RDS.DatabaseInstance(this, "Database", new RDS.DatabaseInstanceProps
         {
             Vpc = props.Vpc,
-            VpcSubnets = new SubnetSelection
+            VpcSubnets = new EC2.SubnetSelection
             {
-                SubnetType = SubnetType.PRIVATE_WITH_EGRESS
+                SubnetType = EC2.SubnetType.PRIVATE_WITH_EGRESS
             },
             // SQL Server 2017 Express Edition, in conjunction with a db.t2.micro instance type,
             // fits inside the free tier for new accounts
-            Engine = DatabaseInstanceEngine.SqlServerEx(new SqlServerExInstanceEngineProps
-            {
-                Version = SqlServerEngineVersion.VER_15
-            }),
+            Engine = RDS.DatabaseInstanceEngine.SqlServerEx(RDS.SqlServerEngineVersion.VER_15_00_4073_23_V1),
             Port = DatabasePort,
             SecurityGroups = new[]
             {
                 securityGroup
             },
-            InstanceType = InstanceType.Of(InstanceClass.BURSTABLE3, InstanceSize.SMALL),
+            InstanceType = EC2.InstanceType.Of(EC2.InstanceClass.BURSTABLE3, EC2.InstanceSize.SMALL),
 
             InstanceIdentifier = $"{Constants.AppName}Database",
 

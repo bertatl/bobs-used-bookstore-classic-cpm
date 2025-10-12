@@ -1,13 +1,6 @@
 using System.Collections.Generic;
 using Amazon.CDK;
-using Amazon.CDK.AWS.CloudFront;
-using Amazon.CDK.AWS.Cognito;
-using Amazon.CDK.AWS.IAM;
-using Amazon.CDK.AWS.S3;
-using Amazon.CDK.AWS.SSM;
-using Amazon.CDK.CustomResources;
 using Bookstore.Common;
-using Constructs;
 
 namespace Bookstore.Cdk;
 
@@ -173,15 +166,13 @@ public class CoreStack : Stack
                     { "Username", UserName }
                 }
             },
-            Policy = AwsCustomResourcePolicy.FromSdkCalls(new SdkCallsPolicyOptions { Resources = AwsCustomResourcePolicy.ANY_RESOURCE })
+            Policy = AwsCustomResourcePolicy.FromSdkCalls(new SdkCallsPolicyOptions { Resources = new[] { "*" } })
         });
 
-        var adminUserAttachment = new CfnUserPoolUserToGroupAttachment(this, "AttachCognitoUserToCognitoUserGroup", new CfnUserPoolUserToGroupAttachmentProps
-        {
-            GroupName = _cognitoAdminUserGroup.GroupName,
-            Username = UserName,
-            UserPoolId = WebAppUserPool.UserPoolId
-        });
+        var adminUserAttachment = new CfnUserPoolUserToGroupAttachment(this, "AttachCognitoUserToCognitoUserGroup");
+        adminUserAttachment.GroupName = _cognitoAdminUserGroup.GroupName;
+        adminUserAttachment.Username = UserName;
+        adminUserAttachment.UserPoolId = WebAppUserPool.UserPoolId;
 
         adminUserAttachment.Node.AddDependency(defaultUser);
     }
@@ -193,16 +184,10 @@ public class CoreStack : Stack
             UserPool = WebAppUserPool,
             GenerateSecret = false,
             PreventUserExistenceErrors = true,
-            ReadAttributes = new ClientAttributes()
-                    .WithStandardAttributes(new StandardAttributesMask
-                    {
-                        GivenName = true,
-                        FamilyName = true,
-                        Email = true
-                    }),
+            ReadAttributes = new[] { "given_name", "family_name", "email" },
             SupportedIdentityProviders = new[]
             {
-                UserPoolClientIdentityProvider.COGNITO
+                "COGNITO"
             },
             AuthFlows = new AuthFlow
             {
@@ -210,10 +195,7 @@ public class CoreStack : Stack
             },
             OAuth = new OAuthSettings
             {
-                Flows = new OAuthFlows
-                {
-                    AuthorizationCodeGrant = true
-                },
+                AuthorizationCodeGrant = true,
                 Scopes = new[]
                 {
                     OAuthScope.OPENID,
@@ -241,10 +223,7 @@ public class CoreStack : Stack
             }
         });
 
-        bobsBookstoreUserPoolDomain.SignInUrl(localClient, new SignInUrlOptions
-        {
-            RedirectUri = $"{UserPoolCallbackUrlRoot}/signin-oidc"
-        });
+        bobsBookstoreUserPoolDomain.SignInUrl(localClient, $"{UserPoolCallbackUrlRoot}/signin-oidc");
 
         _ = new[]
         {
@@ -257,7 +236,7 @@ public class CoreStack : Stack
             new StringParameter(this, "CognitoMetadataAddressSSMParameter", new StringParameterProps
             {
                 ParameterName = $"/{Constants.AppName}/Authentication/Cognito/MetadataAddress",
-                StringValue = $"https://cognito-idp.{Region}.amazonaws.com/{WebAppUserPool.UserPoolId}/.well-known/openid-configuration"
+                StringValue = $"https://cognito-idp.{base.Region}.amazonaws.com/{WebAppUserPool.UserPoolId}/.well-known/openid-configuration"
             }),
 
             new StringParameter(this, "CognitoDomainSSMParameter", new StringParameterProps

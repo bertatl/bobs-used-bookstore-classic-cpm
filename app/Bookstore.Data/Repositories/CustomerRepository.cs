@@ -1,5 +1,4 @@
-﻿using Bookstore.Domain.Customers;
-using System.Data.Entity;
+using Bookstore.Domain.Customers;
 using System.Threading.Tasks;
 
 namespace Bookstore.Data.Repositories

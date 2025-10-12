@@ -1,6 +1,5 @@
-﻿using Bookstore.Domain.Carts;
+using Bookstore.Domain.Carts;
 using System.Threading.Tasks;
-using System.Data.Entity;
 using System.Linq;
 
 namespace Bookstore.Data.Repositories

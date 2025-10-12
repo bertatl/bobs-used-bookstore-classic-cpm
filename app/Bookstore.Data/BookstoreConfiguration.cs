@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 
@@ -27,7 +27,7 @@ namespace BobsBookstoreClassic.Data
 
             foreach (ConnectionStringSettings connectionStringSettings in ConfigurationManager.ConnectionStrings)
             {
-                _connectionStrings[connectionStringSettings.Name] = connectionStringSettings.ConnectionString;
+                _connectionStrings[connectionStringSettings.Name] = connectionStringSettings;
 
             }
         }
