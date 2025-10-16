@@ -1,12 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
-		<RootNamespace>Bookstore.Domain</RootNamespace>
-		<AssemblyName>Bookstore.Domain</AssemblyName>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<Reference Include="System.ComponentModel.DataAnnotations" />
-	</ItemGroup>
+  <PropertyGroup>
+    <AssemblyName>Bookstore.Domain</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RootNamespace>Bookstore.Domain</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup />
 </Project>
