@@ -1,0 +1,23 @@
+using Microsoft.AspNetCore.Owin;
+
+using Microsoft.AspNetCore.Builder;
+
+
+[assembly: OwinStartup(typeof(Bookstore.Web.Startup))]
+
+namespace Bookstore.Web
+{
+    public class Startup
+    {
+        public void Configuration(IApplicationBuilder app)
+        {
+            LoggingSetup.ConfigureLogging();
+
+            ConfigurationSetup.ConfigureConfiguration();
+
+            DependencyInjectionSetup.ConfigureDependencyInjection(app);
+
+            AuthenticationConfig.ConfigureAuthentication(app);
+        }
+    }
+}

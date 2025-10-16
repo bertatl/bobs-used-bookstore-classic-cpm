@@ -1,6 +1,5 @@
 using Amazon.CDK;
 using Amazon.CDK.AWS.EC2;
-using Constructs;
 
 namespace Bookstore.Cdk;
 
@@ -16,7 +15,7 @@ public class NetworkStack : Stack
         {
             IpAddresses = IpAddresses.Cidr("10.0.0.0/16"),
             // Cap at 2 AZs in case we are deployed to a region with only 2
-            MaxAzs = 2,            
+            MaxAzs = 2,
             SubnetConfiguration = new[]
             {
                 new SubnetConfiguration
