@@ -1,22 +1,16 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <OutputType>Exe</OutputType>
-        <TargetFramework>net6.0</TargetFramework>
-        <RollForward>Major</RollForward>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <!-- CDK Construct Library dependencies -->
-        <PackageReference Include="Amazon.CDK.Lib" />
-        <PackageReference Include="Cdklabs.CdkNag" />
-        <PackageReference Include="Constructs" />
-
-        
-    </ItemGroup>
-
-    <ItemGroup>
-      <ProjectReference Include="..\Bookstore.Common\Bookstore.Common.csproj" />
-    </ItemGroup>
-
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RollForward>Major</RollForward>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bookstore.Common\Bookstore.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    
+    
+    
+  </ItemGroup><ItemGroup><PackageReference Include="Amazon.CDK.Lib" /><PackageReference Include="Cdklabs.CdkNag" /><PackageReference Include="Constructs" /></ItemGroup>
 </Project>
