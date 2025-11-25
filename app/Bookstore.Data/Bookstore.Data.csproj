@@ -1,24 +1,21 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
-		<RootNamespace>Bookstore.Data</RootNamespace>
-		<AssemblyName>Bookstore.Data</AssemblyName>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference Include="AWSSDK.Core" />
-		<PackageReference Include="AWSSDK.Rekognition" />
-		<PackageReference Include="AWSSDK.S3" />
-		<PackageReference Include="EntityFramework" />
-		<PackageReference Include="Magick.NET-Q8-AnyCPU" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<ProjectReference Include="..\Bookstore.Domain\Bookstore.Domain.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<Reference Include="System.Configuration" />
-	</ItemGroup>
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Bookstore.Data</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RootNamespace>Bookstore.Data</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bookstore.Domain\Bookstore.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    
+    
+    
+    
+    
+    
+  </ItemGroup><ItemGroup><PackageReference Include="AWSSDK.Core" Version="4.0.3.3" /><PackageReference Include="AWSSDK.Rekognition" Version="4.0.3.5" /><PackageReference Include="AWSSDK.S3" Version="4.0.13.1" /><PackageReference Include="EntityFramework" /><PackageReference Include="Magick.NET-Q8-AnyCPU" /><PackageReference Include="System.Configuration.ConfigurationManager" VersionOverride="*" /></ItemGroup>
 </Project>

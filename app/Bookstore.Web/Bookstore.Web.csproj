@@ -1,44 +1,73 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
-	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
-		<RootNamespace>Bookstore.Web</RootNamespace>
-		<AssemblyName>Bookstore.Web</AssemblyName>
-		<UseIISExpress>true</UseIISExpress>
-		<IISExpressSSLPort>44329</IISExpressSSLPort>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-		<OutputType>Library</OutputType>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference Include="Autofac" />
-		<PackageReference Include="Autofac.Mvc5" />
-		<PackageReference Include="Autofac.Owin" />
-		<PackageReference Include="AWS.Logger.Core" />
-		<PackageReference Include="AWS.Logger.NLog" />
-		<PackageReference Include="AWSSDK.CloudWatchLogs" />
-		<PackageReference Include="AWSSDK.Core" />
-		<PackageReference Include="AWSSDK.Rekognition" />
-		<PackageReference Include="AWSSDK.S3" />
-		<PackageReference Include="AWSSDK.SimpleSystemsManagement" />
-		<PackageReference Include="EntityFramework" />
-		<PackageReference Include="Microsoft.AspNet.Mvc" />
-		<PackageReference Include="Microsoft.AspNet.Razor" />
-		<PackageReference Include="Microsoft.AspNet.Web.Optimization" />
-		<PackageReference Include="Microsoft.AspNet.WebPages" />
-		<PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
-		<PackageReference Include="Microsoft.Owin" />
-		<PackageReference Include="Microsoft.Owin.Host.SystemWeb" />
-		<PackageReference Include="Microsoft.Owin.Security" />
-		<PackageReference Include="Microsoft.Owin.Security.Cookies" />
-		<PackageReference Include="Microsoft.Owin.Security.OpenIdConnect" />
-		<PackageReference Include="Newtonsoft.Json" />
-		<PackageReference Include="NLog" />
-		<PackageReference Include="Owin" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<ProjectReference Include="..\Bookstore.Common\Bookstore.Common.csproj" />
-		<ProjectReference Include="..\Bookstore.Data\Bookstore.Data.csproj" />
-		<ProjectReference Include="..\Bookstore.Domain\Bookstore.Domain.csproj" />
-	</ItemGroup>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>Bookstore.Web</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Bookstore.Web</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bookstore.Common\Bookstore.Common.csproj" />
+    <ProjectReference Include="..\Bookstore.Data\Bookstore.Data.csproj" />
+    <ProjectReference Include="..\Bookstore.Domain\Bookstore.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup><ItemGroup><PackageReference Include="Autofac" /><PackageReference Include="Autofac.Mvc5" /><PackageReference Include="Autofac.Owin" VersionOverride="*" /><PackageReference Include="AWS.Logger.Core" /><PackageReference Include="AWS.Logger.NLog" /><PackageReference Include="AWSSDK.CloudWatchLogs" /><PackageReference Include="AWSSDK.Core" /><PackageReference Include="AWSSDK.Rekognition" /><PackageReference Include="AWSSDK.S3" /><PackageReference Include="AWSSDK.SimpleSystemsManagement" /><PackageReference Include="EntityFramework" /><PackageReference Include="Microsoft.AspNet.Mvc" /><PackageReference Include="Microsoft.AspNet.Razor" /><PackageReference Include="Microsoft.AspNet.Web.Optimization" /><PackageReference Include="Microsoft.AspNet.WebPages" /><PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" /><PackageReference Include="Microsoft.Owin" /><PackageReference Include="Microsoft.Owin.Host.SystemWeb" /><PackageReference Include="Microsoft.Owin.Security" /><PackageReference Include="Microsoft.Owin.Security.Cookies" /><PackageReference Include="Microsoft.Owin.Security.OpenIdConnect" /><PackageReference Include="Newtonsoft.Json" /><PackageReference Include="NLog" /><PackageReference Include="Owin" /><PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" VersionOverride="6.0.11" /><PackageReference Include="Microsoft.AspNetCore.Diagnostics" VersionOverride="*" /><PackageReference Include="Microsoft.AspNetCore.Owin" VersionOverride="6.0.29" /><PackageReference Include="Microsoft.AspNetCore.SystemWebAdapters" VersionOverride="1.4.0" /><PackageReference Include="System.Runtime.CompilerServices.Unsafe" VersionOverride="6.1.2" /><PackageReference Include="System.Numerics.Vectors" VersionOverride="4.6.1" /><PackageReference Include="System.Text.Encoding" VersionOverride="4.3.0" /><PackageReference Include="System.Memory" VersionOverride="4.6.3" /><PackageReference Include="System.ValueTuple" VersionOverride="4.6.1" /><PackageReference Include="System.Buffers" VersionOverride="4.6.1" /><PackageReference Include="System.Threading.Tasks.Extensions" VersionOverride="4.6.3" /><PackageReference Include="Microsoft.jQuery.Unobtrusive.Validation" VersionOverride="4.0.0" /><PackageReference Include="Modernizr" VersionOverride="2.8.3" /><PackageReference Include="jQuery.Validation" VersionOverride="1.21.0" /><PackageReference Include="jQuery" VersionOverride="3.7.1" /><PackageReference Include="Microsoft.Bcl.AsyncInterfaces" VersionOverride="9.0.9" /><PackageReference Include="System.IO.Pipelines" VersionOverride="9.0.9" /><PackageReference Include="Microsoft.Extensions.Logging.Abstractions" VersionOverride="9.0.9" /><PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" VersionOverride="9.0.10" /><PackageReference Include="System.Text.Encodings.Web" VersionOverride="9.0.10" /><PackageReference Include="System.Diagnostics.DiagnosticSource" VersionOverride="9.0.9" /><PackageReference Include="System.Text.Json" VersionOverride="9.0.9" /><PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" VersionOverride="8.14.0" /><PackageReference Include="Microsoft.Bcl.TimeProvider" VersionOverride="10.0.0" /><PackageReference Include="Microsoft.IdentityModel.Logging" VersionOverride="8.14.0" /><PackageReference Include="Microsoft.IdentityModel.Abstractions" VersionOverride="8.14.0" /><PackageReference Include="System.IdentityModel.Tokens.Jwt" VersionOverride="8.14.0" /><PackageReference Include="Microsoft.Bcl.Memory" VersionOverride="10.0.0" /><PackageReference Include="Microsoft.IdentityModel.Tokens" VersionOverride="8.14.0" /><PackageReference Include="Microsoft.IdentityModel.Protocols" VersionOverride="8.14.0" /><PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" VersionOverride="8.14.0" /></ItemGroup>
 </Project>
